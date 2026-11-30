@@ -385,8 +385,33 @@ class NanoUnit {
 
     // 2. Static Terrain Landing Check (고정 지형 착지 판정)
     if (terrain.isSolid(this.x, this.y + 1)) {
-      while (terrain.isSolid(this.x, this.y) && this.y > 0) {
+      const startY = this.y;
+      const maxSnapUp = Math.max(8, Math.ceil(Math.abs(this.vy * speedScale)) + 6);
+      let snapped = 0;
+      while (terrain.isSolid(this.x, this.y) && this.y > 0 && snapped < maxSnapUp) {
         this.y--;
+        snapped++;
+      }
+
+      // If unit is embedded inside a tall wall rather than landing on a floor surface,
+      // push out horizontally instead of teleporting up to the top of the wall.
+      if (terrain.isSolid(this.x, this.y)) {
+        this.y = startY;
+        const primaryDir = -this.dir || -1;
+        let poppedOut = false;
+        for (const searchDir of [primaryDir, -primaryDir]) {
+          for (let d = 1; d <= 16; d++) {
+            const cx = this.x + searchDir * d;
+            if (!terrain.isSolid(cx, this.y) && !terrain.isSolid(cx, this.y - 10)) {
+              this.x = cx;
+              poppedOut = true;
+              break;
+            }
+          }
+          if (poppedOut) break;
+        }
+        this.vx = 0;
+        return;
       }
 
       if (this.fallDistance > this.maxSafeFall && !isFloater) {
@@ -743,7 +768,7 @@ class NanoUnit {
       return;
     }
 
-    if (terrain.isSolid(this.x, this.y - 22)) {
+    if (this.y <= 22 || terrain.isSolid(this.x, this.y - 22)) {
       this.stopSounds();
       this.dir = -this.dir;
       this.vx = this.dir * 1.25;
@@ -1216,11 +1241,21 @@ class NanoUnit {
 
     if (this.timer >= 14) {
       this.timer = 0;
-      
+
+      const nextX = this.x + this.dir * 4;
+      const nextY = this.y - 2;
+      if (nextY <= 20 || terrain.isSolid(nextX, nextY - 4) || terrain.isSolid(nextX, nextY - 6)) {
+        this.dir = -this.dir;
+        this.vx = this.dir * 0.85;
+        this.state = STATE.WALKING;
+        this.stepCount = 0;
+        return;
+      }
+
       terrain.buildStep(this.x, this.y, this.dir, particles);
-      
-      this.x += this.dir * 4;
-      this.y -= 2;
+
+      this.x = nextX;
+      this.y = nextY;
       this.stepCount++;
 
       // 마지막 3계단 알림 (레밍즈 경고 칭! 칭! 칭!)
@@ -1239,7 +1274,7 @@ class NanoUnit {
       const headX = this.x + this.dir * 4;
       const headY = this.y - 12;
       const waistY = this.y - 6;
-      if (terrain.isSolid(headX, headY) || terrain.isSolid(headX, waistY) || terrain.isSolid(this.x, this.y - 18)) {
+      if (this.y <= 20 || terrain.isSolid(headX, headY) || terrain.isSolid(headX, waistY) || terrain.isSolid(this.x, this.y - 18)) {
         this.dir = -this.dir;
         this.vx = this.dir * 0.85;
         this.state = STATE.WALKING;

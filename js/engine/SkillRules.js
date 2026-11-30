@@ -36,6 +36,7 @@
       const res = { applied: false, color: '#00f3ff', steelHit: false };
       if (!unit || unit.state === S.DEAD || unit.state === S.EXITING) return res;
       const isFalling = (unit.state === S.FALLING || unit.state === S.FLOATING);
+      const isNotGrounded = isFalling || unit.state === S.CLIMBING || unit.state === S.BEAM_SLIDING;
 
       switch (skillKey) {
         case 'climb':
@@ -54,7 +55,7 @@
           break;
 
         case 'bash': {
-          if (isFalling) return res;
+          if (isNotGrounded) return res;
           let hasWall = false, isSteelWall = false;
           for (let dist = 1; dist <= 12 && !hasWall; dist += 2) {
             const cx = unit.x + unit.dir * dist;
@@ -82,7 +83,7 @@
         }
 
         case 'mine': {
-          if (isFalling) return res;
+          if (isNotGrounded) return res;
           const ax = unit.x + unit.dir * 6;
           const steel = terrain.isSteel(ax, unit.y + 2) || terrain.isSteel(ax, unit.y - 4) ||
             terrain.isSteel(unit.x + unit.dir * 4, unit.y + 1) || terrain.isSteel(unit.x, unit.y + 1);
@@ -109,7 +110,7 @@
         }
 
         case 'drill': {
-          if (isFalling) return res;
+          if (isNotGrounded) return res;
           const steelFloor = terrain.isSteel(unit.x, unit.y + 1) || terrain.isSteel(unit.x, unit.y + 3) ||
             terrain.isSteel(unit.x - 4, unit.y + 2) || terrain.isSteel(unit.x + 4, unit.y + 2) ||
             terrain.isSteel(unit.x, unit.y + 5);
@@ -138,7 +139,7 @@
           break;
 
         case 'build':
-          if (isFalling) return res;
+          if (isNotGrounded) return res;
           stop(unit);
           unit.state = S.BUILDING_3D_PRINT;
           unit.stepCount = 0;
@@ -148,7 +149,7 @@
           break;
 
         case 'block':
-          if (isFalling) return res;
+          if (isNotGrounded) return res;
           stop(unit);
           if (unit.state === S.BLOCKING_SHIELD) {
             unit.state = S.WALKING;

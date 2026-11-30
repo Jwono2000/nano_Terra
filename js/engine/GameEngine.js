@@ -733,6 +733,9 @@ class GameEngine {
 
   submitOnlineScore(scoreData) {
     try {
+      if (!scoreData || !scoreData.rank || scoreData.rank === 'F' || scoreData.rank === '-') {
+        return; // 성공(클리어)한 기록만 온라인 랭킹에 전송
+      }
       const apiUrl = (typeof SCORE_API_URL !== 'undefined' ? SCORE_API_URL : window.SCORE_API_URL) || '';
       if (!apiUrl || !apiUrl.trim()) {
         return; // SCORE_API_URL이 빈 문자열이면 전송 건너뜀
@@ -1177,6 +1180,7 @@ class GameEngine {
     if (unit.state === STATE.DEAD || unit.state === STATE.EXITING) return;
 
     const isFalling = (unit.state === STATE.FALLING || unit.state === STATE.FLOATING);
+    const isNotGrounded = isFalling || unit.state === STATE.CLIMBING || unit.state === STATE.BEAM_SLIDING;
     let applied = false;
     let skillLabel = "";
     let skillColor = "#00f3ff";
@@ -1202,7 +1206,7 @@ class GameEngine {
         break;
 
       case 'bash':
-        if (isFalling) {
+        if (isNotGrounded) {
           return;
         }
 
@@ -1246,7 +1250,7 @@ class GameEngine {
         break;
 
       case 'mine':
-        if (isFalling) {
+        if (isNotGrounded) {
           return;
         }
         // Check if diagonal path in front is steel
@@ -1281,7 +1285,7 @@ class GameEngine {
         break;
 
       case 'drill':
-        if (isFalling) {
+        if (isNotGrounded) {
           return;
         }
         // Check if directly standing on steel
@@ -1316,7 +1320,7 @@ class GameEngine {
         break;
 
       case 'build':
-        if (isFalling) {
+        if (isNotGrounded) {
           return;
         }
         unit.stopSounds();
@@ -1329,7 +1333,7 @@ class GameEngine {
         break;
 
       case 'block':
-        if (isFalling) {
+        if (isNotGrounded) {
           return;
         }
         unit.stopSounds();
@@ -1514,18 +1518,11 @@ class GameEngine {
     setSafeText('score-perfect-val', isPerfect ? `+${perfectBonus.toLocaleString()} pt (PERFECT!)` : `0 pt`);
     setSafeText('end-total-score-num', `${totalScore.toLocaleString()} pt`);
 
-    const prevBest = parseInt(localStorage.getItem(`nano_terra_level_${currentLvl.id}_best`) || '0', 10);
-    const isNewRecord = totalScore > prevBest;
-    if (isNewRecord) {
-      localStorage.setItem(`nano_terra_level_${currentLvl.id}_best`, totalScore.toString());
-    }
-    const noticeEl = document.getElementById('end-high-score-notice');
-    if (noticeEl) {
-      noticeEl.innerText = isNewRecord ? "🎉 최고 기록 갱신 (NEW RECORD!)" : `최고 점수: ${prevBest.toLocaleString()} pt`;
-      noticeEl.style.color = isNewRecord ? "var(--neon-gold)" : "var(--text-dim)";
-    }
-
     const isCleared = (rescuedPct >= currentLvl.needPercent);
+    const stageKeyId = currentLvl.id != null ? currentLvl.id : (this.currentLevelIdx + 1);
+    const prevBest = parseInt(localStorage.getItem(`nano_terra_level_${stageKeyId}_best`) || '0', 10);
+    const noticeEl = document.getElementById('end-high-score-notice');
+
     let starCount = 0;
     let rank = 'C';
     let rankTitle = 'MISSION FAILED';
@@ -1548,26 +1545,54 @@ class GameEngine {
         rankTitle = 'TACTICAL SURVIVOR (기본 임무 완수)';
         rankClass = 'rank-B';
       }
-      localStorage.setItem(`nano_terra_level_${currentLvl.id}_rank`, rank);
-      SFX.playVictory();
 
-      // 온라인 랭킹 점수 전송 (스테이지 클리어 시마다 실시간 기록 전송)
-      try {
-        const stageKeyId = currentLvl.id != null ? currentLvl.id : (this.currentLevelIdx + 1);
-        this.submitOnlineScore({
-          stageId: stageKeyId,
-          stageName: currentLvl.title || `STAGE ${this.currentLevelIdx + 1}`,
-          score: totalScore,
-          rank: rank,
-          clearedAt: new Date().toISOString()
-        });
-      } catch (sendErr) {
-        // 전송 예외는 조용히 무시 (게임 클리어 흐름 보호)
+      if (!this.isCustomPlay) {
+        const isNewRecord = totalScore > prevBest;
+        if (isNewRecord) {
+          localStorage.setItem(`nano_terra_level_${stageKeyId}_best`, totalScore.toString());
+        }
+        const rankOrder = { S: 3, A: 2, B: 1 };
+        const prevRank = localStorage.getItem(`nano_terra_level_${stageKeyId}_rank`);
+        if (!prevRank || (rankOrder[rank] || 0) >= (rankOrder[prevRank] || 0)) {
+          localStorage.setItem(`nano_terra_level_${stageKeyId}_rank`, rank);
+        }
+        if (noticeEl) {
+          noticeEl.innerText = isNewRecord ? "🎉 최고 기록 갱신 (NEW RECORD!)" : `최고 점수: ${prevBest.toLocaleString()} pt`;
+          noticeEl.style.color = isNewRecord ? "var(--neon-gold)" : "var(--text-dim)";
+        }
+
+        // 온라인 랭킹 점수 전송 (캠페인 스테이지 클리어 성공 시에만 실시간 기록 전송)
+        try {
+          this.submitOnlineScore({
+            stageId: stageKeyId,
+            stageName: currentLvl.title || `STAGE ${this.currentLevelIdx + 1}`,
+            score: totalScore,
+            rank: rank,
+            clearedAt: new Date().toISOString()
+          });
+        } catch (sendErr) {
+          // 전송 예외는 조용히 무시 (게임 클리어 흐름 보호)
+        }
+      } else if (noticeEl) {
+        noticeEl.innerText = "커스텀 미션 (기록 저장 제외)";
+        noticeEl.style.color = "var(--text-dim)";
       }
+
+      SFX.playVictory();
     } else {
       starCount = 0;
       rank = 'F';
       rankTitle = 'CRITICAL FAILURE (탈출 실패)';
+      if (noticeEl) {
+        if (this.isCustomPlay) {
+          noticeEl.innerText = "커스텀 미션 실패 — 점수 미기록";
+        } else if (prevBest > 0) {
+          noticeEl.innerText = `미션 실패 — 점수 미기록 (기존 최고: ${prevBest.toLocaleString()} pt)`;
+        } else {
+          noticeEl.innerText = "미션 실패 — 클리어 시에만 점수가 기록됩니다";
+        }
+        noticeEl.style.color = "var(--text-dim)";
+      }
       SFX.playDefeat();
     }
 

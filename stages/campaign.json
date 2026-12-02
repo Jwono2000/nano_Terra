@@ -1,4 +1,4 @@
-[
+﻿[
   {
     "id": 1,
     "title": "[NORMAL] GENESIS DROP",
@@ -14813,17 +14813,17 @@
     "desc": "계단(BUILD)이 단 1개도 없는 120px 수직 암석 성채! 아래에서 수평 BASH로 뚫고 들어가면 강철 내벽(x=440)에 막힙니다. 선발대 1명이 성채를 등반(CLIMB)해 상단 출구벽에 부딪혀 좌향으로 돌아온 뒤, 성채 꼭대기에서 좌하향 대각 굴착(MINE)을 파내려 전 군단이 걸어 올라올 에스컬레이터를 만드세요!",
     "totalUnits": 16,
     "needPercent": 100,
-    "spawnRate": 24,
+    "spawnRate": 45,
     "timeLimit": 330,
     "skills": {
       "climb": 1,
       "float": 0,
-      "bomb": 0,
-      "block": 0,
-      "build": 0,
-      "bash": 1,
+      "bash": 2,
       "mine": 1,
       "drill": 0,
+      "bomb": 0,
+      "build": 2,
+      "block": 1,
       "portal": 0
     },
     "spawnX": 92,

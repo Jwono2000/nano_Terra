@@ -1,0 +1,375 @@
+﻿{
+  "id": 43,
+  "title": "[S043] [HARD] NO-BUILD ESCALATOR",
+  "bgImg": "assets/bg_level_9.jpg",
+  "terrainTheme": "brown",
+  "desc": "계단(BUILD)이 단 1개도 없는 120px 수직 암석 성채! 아래에서 수평 BASH로 뚫고 들어가면 강철 내벽(x=440)에 막힙니다. 선발대 1명이 성채를 등반(CLIMB)해 상단 출구벽에 부딪혀 좌향으로 돌아온 뒤, 성채 꼭대기에서 좌하향 대각 굴착(MINE)을 파내려 전 군단이 걸어 올라올 에스컬레이터를 만드세요!",
+  "totalUnits": 16,
+  "needPercent": 100,
+  "spawnRate": 45,
+  "timeLimit": 330,
+  "skills": {
+    "climb": 1,
+    "float": 0,
+    "bash": 2,
+    "mine": 1,
+    "drill": 0,
+    "bomb": 0,
+    "build": 2,
+    "block": 1,
+    "portal": 0
+  },
+  "spawnX": 92,
+  "spawnY": 322,
+  "gateX": 684,
+  "gateY": 196,
+  "solutionDna": [
+    "CLIMB",
+    "MINE",
+    "BASH"
+  ],
+  "difficultyScore": 78,
+  "elements": [
+    {
+      "type": "polygonRock",
+      "x": 1,
+      "y": 2,
+      "w": 43,
+      "h": 447,
+      "points": [
+        {
+          "x": 2,
+          "y": 2
+        },
+        {
+          "x": 15,
+          "y": 5
+        },
+        {
+          "x": 29,
+          "y": 4
+        },
+        {
+          "x": 42,
+          "y": 2
+        },
+        {
+          "x": 42,
+          "y": 148
+        },
+        {
+          "x": 44,
+          "y": 301
+        },
+        {
+          "x": 42,
+          "y": 447
+        },
+        {
+          "x": 29,
+          "y": 446
+        },
+        {
+          "x": 15,
+          "y": 449
+        },
+        {
+          "x": 2,
+          "y": 447
+        },
+        {
+          "x": 2,
+          "y": 301
+        },
+        {
+          "x": 1,
+          "y": 148
+        }
+      ]
+    },
+    {
+      "type": "polygonRock",
+      "x": 758,
+      "y": 2,
+      "w": 41,
+      "h": 445,
+      "points": [
+        {
+          "x": 758,
+          "y": 2
+        },
+        {
+          "x": 771,
+          "y": 3
+        },
+        {
+          "x": 785,
+          "y": 2
+        },
+        {
+          "x": 798,
+          "y": 2
+        },
+        {
+          "x": 799,
+          "y": 148
+        },
+        {
+          "x": 799,
+          "y": 301
+        },
+        {
+          "x": 798,
+          "y": 447
+        },
+        {
+          "x": 785,
+          "y": 446
+        },
+        {
+          "x": 771,
+          "y": 446
+        },
+        {
+          "x": 758,
+          "y": 447
+        },
+        {
+          "x": 759,
+          "y": 301
+        },
+        {
+          "x": 758,
+          "y": 148
+        }
+      ]
+    },
+    {
+      "type": "polygonRock",
+      "x": 45,
+      "y": 1,
+      "w": 710,
+      "h": 34,
+      "points": [
+        {
+          "x": 46,
+          "y": 2
+        },
+        {
+          "x": 279,
+          "y": 1
+        },
+        {
+          "x": 521,
+          "y": 1
+        },
+        {
+          "x": 754,
+          "y": 2
+        },
+        {
+          "x": 755,
+          "y": 12
+        },
+        {
+          "x": 754,
+          "y": 24
+        },
+        {
+          "x": 754,
+          "y": 34
+        },
+        {
+          "x": 521,
+          "y": 35
+        },
+        {
+          "x": 279,
+          "y": 34
+        },
+        {
+          "x": 46,
+          "y": 34
+        },
+        {
+          "x": 45,
+          "y": 24
+        },
+        {
+          "x": 50,
+          "y": 12
+        }
+      ]
+    },
+    {
+      "type": "polygonRock",
+      "x": 46,
+      "y": 362,
+      "w": 708,
+      "h": 86,
+      "points": [
+        {
+          "x": 46,
+          "y": 364
+        },
+        {
+          "x": 279,
+          "y": 362
+        },
+        {
+          "x": 521,
+          "y": 367
+        },
+        {
+          "x": 754,
+          "y": 364
+        },
+        {
+          "x": 749,
+          "y": 391
+        },
+        {
+          "x": 752,
+          "y": 420
+        },
+        {
+          "x": 754,
+          "y": 447
+        },
+        {
+          "x": 521,
+          "y": 446
+        },
+        {
+          "x": 279,
+          "y": 448
+        },
+        {
+          "x": 46,
+          "y": 447
+        },
+        {
+          "x": 46,
+          "y": 420
+        },
+        {
+          "x": 50,
+          "y": 391
+        }
+      ]
+    },
+    {
+      "type": "steelPlatform",
+      "x": 48,
+      "y": 340,
+      "w": 696,
+      "h": 22
+    },
+    {
+      "type": "steelPlatform",
+      "x": 44,
+      "y": 36,
+      "w": 16,
+      "h": 306
+    },
+    {
+      "type": "steelPlatform",
+      "x": 740,
+      "y": 36,
+      "w": 16,
+      "h": 306
+    },
+    {
+      "type": "rockWall",
+      "x": 296,
+      "y": 220,
+      "w": 144,
+      "h": 120
+    },
+    {
+      "type": "steelPlatform",
+      "x": 440,
+      "y": 220,
+      "w": 300,
+      "h": 120
+    },
+    {
+      "type": "rockWall",
+      "x": 520,
+      "y": 162,
+      "w": 28,
+      "h": 58
+    },
+    {
+      "type": "steelPlatform",
+      "x": 516,
+      "y": 36,
+      "w": 36,
+      "h": 126
+    }
+  ],
+  "_meta": {
+    "generator": "CausalCampaignV10",
+    "family": "diagonal_escalator_bastion",
+    "twist": "a",
+    "silhouette": "120px Cliff Bastion + Steel Core + Build-Free Tunnel",
+    "difficulty": "hard",
+    "difficultyLabel": "HARD",
+    "difficultyScore": 78,
+    "mechanics": [
+      "Zero-BUILD Bastion Ascent",
+      "Down-Left MINE Uphill Escalator",
+      "Steel-Core Anti-Bash Trap"
+    ],
+    "shortcutHint": "u1 CLIMB(x≈296) → x=520 반사 좌향 복귀 → x≈430(y=220) 좌하향 MINE → 하단 벽 반사 후 에스컬레이터 등반 → x≈520 BASH",
+    "fingerprint": "diagonal_escalator_bastion|a"
+  },
+  "verification": {
+    "engine": "ForgeSim-v10",
+    "verifiedAt": "2026-11-30T00:50:01.723Z",
+    "lintErrors": 0,
+    "zeroRescued": 0,
+    "greedyCleared": false,
+    "goldenRescued": 16,
+    "goldenNeed": 16,
+    "goldenTicks": 1368,
+    "solidRatioPct": 56.3,
+    "trapsVerifiedBlocked": 2,
+    "plan": [
+      {
+        "skill": "climb",
+        "unit": 1,
+        "at": {
+          "x": 280,
+          "y": 340,
+          "tol": 12
+        },
+        "dir": 1,
+        "label": "u1 120px 성채 벽면 CLIMB"
+      },
+      {
+        "skill": "mine",
+        "unit": 1,
+        "at": {
+          "x": 430,
+          "y": 220,
+          "tol": 8
+        },
+        "dir": -1,
+        "label": "u1 좌향 복귀 후 성채 상단 좌하향 MINE (에스컬레이터 개척)"
+      },
+      {
+        "skill": "bash",
+        "unit": "any",
+        "at": {
+          "x": 514,
+          "y": 220,
+          "tol": 8
+        },
+        "dir": 1,
+        "wait": 160,
+        "label": "에스컬레이터 등반 후 출구 암벽 BASH 돌파"
+      }
+    ]
+  },
+  "isOverridden": false}
